@@ -1,0 +1,339 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[left=1.0in,right=1.0in,top=0.94in,bottom=0.92in]{geometry}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Forgetting event order in a codynamic history}]{hyperref}
+\newcommand{\upstream}[2]{\href{https://github.com/59thProfile/Deletion-Equivalence-of-Histories/blob/0c7764aa0126aad82c8bad8452041c9667d37b0e/#1}{#2}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.2em}
+\linespread{1.04}
+\raggedbottom
+\begin{document}
+\begin{flushleft}
+{\small\scshape Codynamic Theory \enspace$\cdot$\enspace Applications note \hfill December 2026}\\[0.7em]
+{\LARGE\bfseries Forgetting event order in a codynamic history}\\[0.4em]
+{\large Deletion-equivalence and the width of measurement certificates}
+\end{flushleft}
+\hrule
+\medskip
+\textbf{Abstract.}
+When can two executions share one history representation while preserving the
+answer to every named deletion? Nathan K's deletion-equivalence supplies an
+exact criterion for deterministic replay. Its context law determines which
+states must cross a subsystem boundary when earlier events can be withdrawn.
+We type this law by occurrence identifiers and test its physical interpretation
+against causal prerequisites and adaptive rule selection. For the associated
+relative-width question, an eight-state construction preserves every semantic
+width bound although the declared step fails the local criterion. The converse
+holds when reachability factors across the step's footprint and its exterior.
+Both proofs are finite. An exhaustive check of all 256 predicates accompanies
+the counterexample.
+\section{Equality under named interventions}
+
+In the August Codynamic Theory manuscript, a deterministic Moore system assigns an output
+to each finite input word. Its behavioral equivalence ranges over subsequent observations.
+For the present replay problem, the question is which named interventions expose a
+difference between two orders of one recorded set of occurrences. This supplies a specific
+experiment family. To see the link explicitly, let \(q\) be the Moore readout and
+\(R(s,v)\) the state reached after input word \(v\). Ordinary finite-run observation has
+the form \(q(R(s,v))\). Deletion compares \(q(R(s,h|_K))\) with \(q(R(s,h'|_K))\) at the
+same named mask \(K\). Taking \(q\) to be the identity gives the whole-state law below.
+\cite{codynamic}
+
+Fix a state space \(D\), an incoming set \(X\subseteq D\), and a finite set \(L\) of
+occurrence identifiers. Each identifier \(e\) carries a deterministic total map \(f_e:D\to
+D\). Two occurrences of the same instruction have different identifiers. For an order
+\(h\) of \(L\), a retained set \(K\subseteq L\), and \(s\in X\), let \(R_h(s,K)\) be the
+state obtained by executing the events of \(K\) in their order in \(h\). With whole-state
+observation, deletion-equivalence is equality of the response to each retained set
+
+\[
+h\equiv_X h' \quad\Longleftrightarrow\quad
+\forall s\in X\;\forall K\subseteq L,\quad R_h(s,K)=R_{h'}(s,K).
+\]
+
+This equality preserves the association between an intervention and its result. For
+example, take one bit initially zero. Events \(A,B,C\) write zero, one, and zero
+respectively. Both \(ABC\) and \(BAC\) end at zero. The attainable endpoints under
+deletion are \(\{0,1\}\) for each history. Keeping exactly \(\{A,B\}\) yields one in the
+first history and zero in the second. For finite enumerated incoming states with decidable
+state equality, replay decides this relation and returns a separating state, retained
+identifiers, and outputs whenever the decision is negative.
+
+Let \(X\cdot u\) denote all states reached from \(X\) by retaining any subset of a prefix
+\(u\). After an optional event \(e\), this set updates as \(X\cdot e=X\cup f_e(X)\). With
+disjoint occurrence identifiers across concatenations, Nathan K proves
+
+\[
+uh\equiv_X uh'\quad\Longleftrightarrow\quad h\equiv_{X\cdot u}h'.
+\]
+
+Indeed, splitting a retained set at the boundary gives an incoming state \(R_u(s,J)\) and
+a downstream retained set \(K\). Every combination of such a state and \(K\) is realizable
+under the all-subsets protocol. This proves both implications. A common suffix preserves
+equality because it applies the same retained steps to equal states. For adjacent events,
+swapping their order is valid exactly when the two step maps commute at every
+deletion-reachable state of their common prefix. For \(n\) distinct occurrences, the
+upstream bubble theorem reduces equality of arbitrary orders to at most \(n(n-1)/2\)
+reachability queries. For Boolean cells and steps touching at most two cells the resulting
+decision problem is polynomial. Allowing arbitrary three-cell Boolean steps already gives
+coNP-completeness, even for a single adjacent swap. \cite{deletion,congruence}
+
+\subsection{Boundary typing}
+
+The Codynamic manuscript's \texttt{SufficientCut} interface asks for evidence that the
+relevant prediction factors through a retained summary. For deletion queries the equation
+above explicitly factors the downstream yes/no decision through the map from a prefix to
+its reachable state set. A boundary can summarize these incoming states by any certified
+superset \(Y\supseteq X\cdot u\). Proving \(h\equiv_Y h'\) suffices by restriction. A
+separating state in \(Y\) must be shown reachable before it can serve as a counterexample
+for \(X\cdot u\). Replacing the set of inputs by one recorded checkpoint is justified when
+the omitted inputs cannot change the downstream answer. This establishes sufficiency for
+the specified downstream decision. A \emph{certified predictability island} in the
+manuscript also carries a selected comparison model and evidence about stability and
+error. These further data must be supplied for an island claim, together with the
+separation and operational cost evidence of the manuscript. \cite{codynamic}
+
+The indexed-congruence note requires fresh labels on concatenation. One can encode this
+requirement in the objects of an ordinary category. Fix a universe of identifiers and
+their step maps. An object \((U,X)\) records both the identifiers already used and the
+incoming states. A history on finite \(L\) disjoint from \(U\) represents an arrow
+
+\[
+(U,X)\longrightarrow (U\cup L,\,X\cdot h).
+\]
+
+Identify arrows of common source and label set by \(\equiv_X\). Equality under each
+retained set gives equal target state sets. A second arrow out of \((U\cup L,X\cdot h)\)
+necessarily uses fresh identifiers. The context law and suffix preservation make
+concatenation well-defined on classes, the empty word gives identities, and word
+concatenation is associative. The identifier component records the names available to later
+interventions. The state component types the states a later step may receive.
+\cite{congruence}
+
+\section{What it costs to certify a reachable predicate}
+
+Suppose a state is a tuple of finite-valued cells. A cylinder fixes a set of coordinates
+to specified values. Its width is the number fixed, measured in cells. On a nonempty
+reachable set \(\Sigma\), a cylinder certifies a point in a predicate \(P\subseteq\Sigma\)
+if it contains the point and all reachable points in that cylinder belong to \(P\). Write
+\(w_\Sigma(P)\) for the least width sufficient to cover \(P\) by such cylinders, with
+\(w_\Sigma(\varnothing)=0\). Certificates may use any recorded cell. This cost counts
+coordinate values needed for a positive certificate. Computing or maintaining a derived
+measurement can incur additional costs.
+
+Let \(f\) be a step preserving \(\Sigma\). Its skip-or-execute regression is
+
+\[
+\psi_f^\Sigma(P)=P\cup\{s\in\Sigma\mid f(s)\in P\}.
+\]
+
+Let \(F\) be its declared footprint, let \(U_F\) be the projection of \(\Sigma\) onto
+\(F\), and suppose the step acts by the local map \(f_F\) on \(F\) and fixes the exterior.
+For nonempty proper \(A\subset F\) and an assignment \(\alpha\) on \(A\), set
+
+\[
+Q_{A,\alpha}=\{x\in U_F\mid x_A=\alpha\ \text{or}\ (f_F(x))_A=\alpha\}.
+\]
+
+Relative criterion \(W\) asks that each such \(Q_{A,\alpha}\) admit certificates of width
+at most \(|A|\) using the footprint coordinates. Nathan K proves that this local criterion
+suffices for width-preserving regression with faithful local tables covering an invariant
+state set. The converse is asked in the relative-width note. We take its semantic premise
+to mean \(w_\Sigma(\psi_f^\Sigma(P))\leq w_\Sigma(P)\) for every predicate \(P\), allowing
+any representation by ambient cylinders. \cite{width}
+
+\subsection{Proposition 1. A derived measurement separates the two widths}
+
+There is a Boolean step on a four-cell invariant set for which regression preserves every
+semantic width bound, although relative \(W\) fails on its declared footprint.
+
+\textbf{Construction.} Use the source note's Boolean update \(a\gets a\lor(b\land c)\) on
+the declared footprint \((a,b,c)\). Adjoin a fourth recorded bit \(z\) and the invariant
+
+\[
+\Sigma=\{(a,b,c,z)\in\{0,1\}^4\mid z=b\land c\}.
+\]
+
+The step fixes \(b,c,z\). Starting at \(0000\), independently keep or omit the following
+three preparation events in the order shown. Each right-hand side reads the pre-event
+state.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Occurrence & Simultaneous assignment\\\midrule
+$p_a$ & $a\gets 1$\\
+$p_b$ & $(b,z)\gets(1,c)$\\
+$p_c$ & $(c,z)\gets(1,b)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+These preparations preserve \(\Sigma\). The retained occurrences specify \(a,b,c\)
+independently, so all eight points of \(\Sigma\) are reachable. In particular the
+footprint projection is the full three-bit cube.
+
+\textbf{Failure on the footprint.} The regression of \(a=1\) on that cube is
+\(a\lor(b\land c)\). At \(x=(0,1,1)\), fixing \(a=0\), \(b=1\), or \(c=1\) separately
+leaves a completion outside the predicate. Fixing \(b=c=1\) suffices. The union of the
+cylinders \(a=1\) and \(b=c=1\) has width two, so the minimum is exactly two. Relative
+\(W\) fails for the one-cell target. \cite{width}
+
+\textbf{Preservation on the reachable set.} On \(\Sigma\), the step agrees with \(g\)
+given by \(a\gets a\lor z\). Consider any cylinder \(C\). Write \(B\) for its requirements
+on coordinates other than \(a\). If \(C\) leaves \(a\) free, or requires \(a=0\), its
+skip-or-execute regression under \(g\) equals \(C\). If \(C\) requires \(a=1\), its
+regression is
+
+\[
+(B\cap\{a=1\})\ \cup\ (B\cap\{z=1\}).
+\]
+
+Each nonempty term fixes at most as many coordinates as \(C\), including when \(B\)
+already constrains \(z\). Regression distributes over unions, so any width-\(w\) cylinder
+representation remains of width at most \(w\). Extend a relative cover of \(P\) to the
+full cube using the same cylinders. Because \(f=g\) on \(\Sigma\) and
+\(g(\Sigma)\subseteq\Sigma\), restricting the regressed cover back to \(\Sigma\) yields
+exactly \(\psi_f^\Sigma(P)\). This proves the claim for every \(P\). For the particular
+target \(a=1\), the regressed predicate is \(a\lor z\) on \(\Sigma\), of minimum width
+one.
+
+The construction extends the source note's three-cell witness. The new ingredient is the
+invariant coordinate together with a proof for every reachable predicate. Projection onto
+\((a,b,c)\) is a bijection from \(\Sigma\) to the three-bit cube and intertwines their
+updates. The two coordinate systems encode exactly the same reachable dynamics. A compiler
+confined to the declared footprint nevertheless needs a two-cell certificate at
+\((0,1,1)\). Using the shorter certificate requires access to \(z\) and a justification
+for its invariant throughout the allowed interventions.
+
+\clearpage
+\subsection{Proposition 2. The product-domain converse}
+
+Suppose \(\Sigma=U_F\times V\) across the footprint and its exterior, with \(V\)
+inhabited, \(U_F\) equal to the reachable footprint projection, and \(f(x,v)=(f_F(x),v)\)
+preserving \(\Sigma\). If regression preserves every semantic width bound on \(\Sigma\),
+the relative criterion \(W\) holds on \(U_F\).
+
+\textbf{Proof.} Fix \(A,\alpha\) as above. The global target \(P=\{(x,v)\in\Sigma\mid
+x_A=\alpha\}\) has width at most \(|A|\). Its regression is \(Q_{A,\alpha}\times V\).
+Choose any \(x\in Q_{A,\alpha}\) and a fixed \(v\in V\). Width preservation supplies a
+certificate of at most \(|A|\) coordinates through \((x,v)\). Retain only its footprint
+assignments. For every \(y\in U_F\) satisfying these assignments, \((y,v)\) is reachable
+by product factorization and satisfies the original certificate. Thus \(y\in
+Q_{A,\alpha}\). The projected certificate proves relative \(W\). For enumerated finite
+cell domains and a supplied exterior point, each certificate can be obtained by finite
+search.
+
+Product factorization is sufficient here. In Proposition 1 an exterior value \(z\) can
+encode the relation \(b\land c\) precisely because arbitrary \(y\in U_F\) need not be
+compatible with that same \(z\).
+
+\section{From counterfactual replay to physical intervention}
+
+\textbf{Causal prerequisites.} A physical protocol may arrange occurrence identifiers into
+a causal poset \(H\) and allow only retained sets that are order ideals of \(H\), meaning
+that every retained event keeps its prerequisites. Take events \(c<a\) and \(c<b\) with
+\(a,b\) incomparable. The state starts at one in \(\{0,1,2\}\). Event \(c\) resets to
+zero, \(a\) sends one to two, and \(b\) sends two to zero, fixing the other inputs for
+\(a,b\). The linear extensions \(cab\) and \(cba\) agree on all five ideals. Keeping
+precisely \(\{a,b\}\) gives zero and two respectively. Whether this witnesses a physical
+distinction depends on whether the apparatus can execute those two operations with \(c\)
+withheld. For a restricted intervention protocol the prefix and suffix masks may be
+coupled. Applying the context law then requires retaining their compatibility conditions
+or establishing a factorization of admissible masks at the boundary.
+
+\textbf{Rule selection.} Consider a controller that selects the next update from the
+recorded history. Two events that are identities on the plant commute for every deletion.
+If the controller remembers the last event identifier and selects the next rule from it,
+its continuation can distinguish their orders. One can include that memory in the
+comparison state or prove that selection factors through the proposed quotient. The same
+issue arises for an estimator whose next update reads a covariance, timestamp, or gating
+decision omitted by the chosen readout. Exact whole-state composition applies to the model
+actually tested. A readout that merges states only when every allowed continuation gives
+the same future observations supplies an alternative comparison. \cite{codynamic}
+
+\textbf{Calibration.} The law using \(z\) and the direct update give different output bits
+exactly when \(a=0\) and \(z\ne b\land c\). On the unconstrained four-bit cube this occurs
+at four of sixteen points. Choose an intervention family, a finite observation window, and
+a resolution \(r\) specifying the instrument's temporal and value discrimination. Let
+\(T_r\) be a nonempty finite set of aligned tuples \((a,b,c,z)\) recorded in that window.
+The sample discrepancy in Hamming distance on one-bit outputs is
+
+\[
+\varepsilon_{\rm read}(r;T_r)=
+\max_{(a,b,c,z)\in T_r}
+\mathbf{1}\{(a\lor z)\ne(a\lor(b\land c))\}.
+\]
+
+Here \(\mathbf{1}\) is the mismatch indicator and the maximum counts zero or one
+discrepant output bit. An experiment that keeps \(a=1\) throughout has zero discrepancy
+even if \(z\) is faulty on every trial. Holding \(a=0\) makes each inconsistency visible
+at the output. A computed \(z\) also needs provenance for its source readings and
+synchronization rule. If a source occurrence is withdrawn, the intervention protocol must
+specify whether to recompute or withdraw the derived value, or whether \(z\) came from an
+independently retained physical measurement. Each choice defines a different experiment.
+This measures disagreement of the two formulas on observed inputs. To estimate a
+model--measurement defect, record an independent post-step output \(a_{\mathrm{obs}}^+\)
+and replace one side of the comparison by that readout. Record event time, receipt stage,
+and the intervention applied so that the comparison can be replayed. \cite{codynamic}
+
+\clearpage
+\section{Finite verification}
+
+Run \texttt{python3\ check\_relative\_width.py} in the directory containing the companion
+check. It requires only the Python standard library. The check enumerates all \(2^8=256\)
+predicates on the invariant set. For each predicate it computes the minimum width by
+taking the union of every contained cylinder of width at most \(w\) and increasing \(w\)
+until that union equals the predicate. It repeats the calculation for the regressed
+predicate. This directly tests the semantic quantifier in Proposition 1.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+Exhaustive check & Result\\\midrule
+States reachable by the three preparations & 8 of 16\\
+Minimum width for the regressed goal using footprint cells & 2\\
+Minimum width for the regressed goal using all measured cells on $\Sigma$ & 1\\
+Predicates whose minimum width increases on $\Sigma$ & 0 of 256\\
+States separating the two updates on the unconstrained cube & 4 of 16\\\bottomrule
+\end{tabular}
+\end{center}
+
+In the \href{https://github.com/arthurpetron/codynamic-sensor-data}{sensor-fusion
+companion}, \texttt{audit\_observation\_orders} replays admissible masks in a small
+observation window from independent simulators with the same prior and applied controls.
+Two encoder arrivals at event times 1 and 2 are compared in both orders. Each is
+followed by a late reference measurement at event time 0. For all eight masks the
+posterior mean and covariance agree to the example's comparison tolerance of
+\(10^{-12}\). With the reference retained in the intact streams, the most recent rewind
+in both runs is triggered by the reference. Deleting it leaves no rewind in the
+chronological encoder order and an encoder-triggered rewind in the reversed order.
+Thus the selected posterior readout tolerates the permutation, while the provenance
+readout has a named separating intervention. This numerical comparison is specific to
+the supplied boundary, data and tolerance.
+
+The count above certifies the specified Boolean instance. Proposition 2 follows from its
+factorization proof. Physical validation would require measurements under the declared
+intervention protocol and readout.
+
+\begin{thebibliography}{4}\raggedright
+\bibitem{codynamic}
+Arthur Petron. \emph{Codynamic Theory: From Situated Physical Observation to
+Lawful Computation}. Manuscript, version 0.1.0-alpha, 10 August 2026.
+See the sections on observation contexts and certified predictability islands,
+and the companion provenance ledger entries for deterministic Moore semantics,
+sufficient cuts and finite trace defect.
+\bibitem{deletion}
+Nathan K. \upstream{paper/paper.pdf}{\emph{When Is Counterfactual Deletion
+Tractable? A Local Closure Criterion for Deletion-Equivalence of Histories}}.
+Revised 3 December 2026, \S\S2--5. This note uses upstream revision
+\texttt{0c7764aa0126}.
+\bibitem{congruence}
+Nathan K. \upstream{notes/CONGRUENCE.md}{\emph{What composes:
+deletion-equivalence as a congruence}}, \S\S1--2, especially Lemma~2 and
+Theorem~3. Same repository revision.
+\bibitem{width}
+Nathan K. \upstream{notes/W-NOTE.md}{\emph{Criterion W and Lemma K:
+a self-contained note}}, \S2 (three-cell witness), \S4 (relative sufficiency),
+\S8 question~1 (relative completeness). Same repository revision.
+\end{thebibliography}
+\end{document}
